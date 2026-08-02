@@ -1,6 +1,8 @@
 import argparse
 import sys
+
 from dotenv import load_dotenv
+
 from tiny_rag.rag import TinyRAG
 
 load_dotenv()
@@ -36,5 +38,6 @@ def main():
         parser.print_help()
 
 import os
+
 if __name__ == "__main__":
     main()

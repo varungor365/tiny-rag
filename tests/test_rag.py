@@ -1,7 +1,9 @@
+from unittest.mock import MagicMock, patch
+
 import pytest
-import os
-from unittest.mock import patch, MagicMock
+
 from tiny_rag.rag import TinyRAG
+
 
 @pytest.fixture
 def mock_openai():

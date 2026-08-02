@@ -1,17 +1,18 @@
-import os
 import json
+import os
+
 import numpy as np
 from openai import OpenAI
-from typing import List, Dict, Tuple
+
 
 class TinyRAG:
     def __init__(self, db_path: str = "knowledge.json"):
         self.client = OpenAI()
         self.db_path = db_path
         # Database schema: [{"text": "content", "embedding": [0.1, 0.2, ...]}]
-        self.db: List[Dict] = self._load_db()
+        self.db: list[dict] = self._load_db()
 
-    def _load_db(self) -> List[Dict]:
+    def _load_db(self) -> list[dict]:
         if os.path.exists(self.db_path):
             with open(self.db_path, "r") as f:
                 return json.load(f)
@@ -21,7 +22,7 @@ class TinyRAG:
         with open(self.db_path, "w") as f:
             json.dump(self.db, f)
 
-    def _get_embedding(self, text: str) -> List[float]:
+    def _get_embedding(self, text: str) -> list[float]:
         response = self.client.embeddings.create(
             input=text,
             model="text-embedding-3-small"
@@ -35,10 +36,10 @@ class TinyRAG:
         self.db.append({"text": text, "embedding": embedding})
         self._save_db()
 
-    def _cosine_similarity(self, a: List[float], b: List[float]) -> float:
+    def _cosine_similarity(self, a: list[float], b: list[float]) -> float:
         return np.dot(a, b) / (np.linalg.norm(a) * np.linalg.norm(b))
 
-    def retrieve(self, query: str, top_k: int = 2) -> List[str]:
+    def retrieve(self, query: str, top_k: int = 2) -> list[str]:
         """Find the most relevant documents for a query."""
         if not self.db:
             return []
