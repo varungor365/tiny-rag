@@ -1,0 +1,2 @@
+[console_scripts]
+tiny-rag = tiny_rag.cli:main

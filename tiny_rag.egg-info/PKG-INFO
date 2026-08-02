@@ -1,0 +1,87 @@
+Metadata-Version: 2.4
+Name: tiny-rag
+Version: 1.0.0
+Summary: 🧠 The absolute minimal implementation of Retrieval-Augmented Generation (RAG) in under 100 lines of Python. Zero bloat.
+Author: Varun Ruhella
+License: MIT
+Project-URL: Homepage, https://github.com/varungor365/tiny-rag
+Project-URL: Repository, https://github.com/varungor365/tiny-rag
+Keywords: rag,ai,llm,openai,embeddings,education
+Classifier: Development Status :: 5 - Production/Stable
+Classifier: Environment :: Console
+Classifier: Intended Audience :: Developers
+Classifier: License :: OSI Approved :: MIT License
+Classifier: Operating System :: OS Independent
+Classifier: Programming Language :: Python :: 3
+Requires-Python: >=3.9
+Description-Content-Type: text/markdown
+License-File: LICENSE
+Requires-Dist: openai>=1.0.0
+Requires-Dist: numpy>=1.20.0
+Requires-Dist: python-dotenv>=1.0.0
+Provides-Extra: dev
+Requires-Dist: pytest>=7.0; extra == "dev"
+Requires-Dist: pytest-cov>=4.0; extra == "dev"
+Requires-Dist: black>=23.0; extra == "dev"
+Requires-Dist: ruff>=0.1.0; extra == "dev"
+Dynamic: license-file
+
+<div align="center">
+
+# 🧠 tiny-rag
+
+**The absolute minimal implementation of Retrieval-Augmented Generation (RAG) in under 100 lines of Python. Zero bloat. Pure understanding.**
+
+[![PyPI version](https://badge.fury.io/py/tiny-rag.svg)](https://badge.fury.io/py/tiny-rag)
+[![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/downloads/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
+<br/>
+
+</div>
+
+---
+
+## ✨ Why this exists
+
+Frameworks like LangChain and LlamaIndex are incredibly powerful, but they hide all the magic behind abstractions. If you want to *actually* understand how RAG works, you need to see the raw code.
+
+**tiny-rag** implements a complete RAG system (Embeddings, Vector Search using Cosine Similarity, and LLM Generation) in a single Python file using nothing but `openai` and `numpy`.
+
+### Features
+- 📏 **< 100 Lines of Code:** Read `tiny_rag/rag.py`. You will understand RAG in 5 minutes.
+- 💾 **Local JSON DB:** No need to spin up a vector database. It saves embeddings to `knowledge.json`.
+- 🧮 **Raw Math:** Implements cosine similarity from scratch using `numpy`.
+
+---
+
+## 🚀 Quickstart
+
+### 1. Set your API Key
+```bash
+export OPENAI_API_KEY="sk-..."
+```
+
+### 2. Ingest some text
+```bash
+tiny-rag ingest "The company secret password is 'superman123'."
+tiny-rag ingest "We use PostgreSQL for our main database."
+```
+
+### 3. Ask a question
+```bash
+tiny-rag ask "What is the secret password?"
+```
+*Output: "The secret password is 'superman123'."*
+
+---
+
+## 🤖 AI Agent Context
+
+See [CLAUDE.md](CLAUDE.md) for contribution guidelines.
+
+---
+
+## 📄 License
+
+MIT © Varun Ruhella. See [LICENSE](LICENSE) for details.
