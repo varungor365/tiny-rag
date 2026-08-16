@@ -57,3 +57,11 @@ See [CLAUDE.md](CLAUDE.md) for contribution guidelines.
 ## 📄 License
 
 MIT © Varun Ruhella. See [LICENSE](LICENSE) for details.
+
+## Who this is for
+
+Tiny RAG is a deliberately small Python implementation for learning how document loading, retrieval, context assembly, and generation fit together. It is a readable reference for students and engineers who want to understand RAG without a large framework.
+
+## Why star this repository
+
+Star this project if you are learning RAG, teaching LLM fundamentals, or want a compact baseline for experiments.
